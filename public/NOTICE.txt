@@ -1,4 +1,4 @@
-Download on Cue 1.0 | Unofficial Firefox fork of Instagram Downloader
+Download on Cue 1.0.1 | Unofficial Firefox fork of Instagram Downloader
 
 Project: https://github.com/1Choo-Choo/download-on-cue
 Based on https://github.com/TheKonka/instagram-download-browser-extension at 8032a19.

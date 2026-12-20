@@ -1,8 +1,12 @@
-# Download on Cue 1.0
+# Download on Cue 1.0.1
 
 [Project on GitHub](https://github.com/1Choo-Choo/download-on-cue) · [Privacy](docs/release/privacy.md) · [License](LICENSE)
 
 Download on Cue is a desktop Firefox extension. Right-click a video you have permission to save, check the available qualities in the queue and confirm the download. Instagram has dedicated image, video and ZIP controls. Optional Threads support adds in-page downloads. The extension operates in normal browser windows and uses no native helper.
+
+## Firefox distribution
+
+Version 1.0.1 is the first build prepared for listing on Firefox Add-ons. The signed, self-distributed 1.0 version and this build share the same Firefox add-on ID and permissions. Report problems on [GitHub Issues](https://github.com/1Choo-Choo/download-on-cue/issues). Remove private links, account details and tokens before posting.
 
 ## Try the extension
 
@@ -16,7 +20,7 @@ Build the unsigned ZIP with `pnpm run package:ff` after the dependency installat
 
 - [Reviewer notes and functional tests](docs/release/reviewer-notes.md)
 - [Privacy disclosure](docs/release/privacy.md)
-- [Unlisted distribution instructions](docs/release/signing.md)
+- [Firefox release instructions](docs/release/signing.md)
 - [License](LICENSE) and [attribution](public/NOTICE.txt)
 
 ## Reproduce the Firefox build
@@ -29,7 +33,7 @@ pnpm run build:ff
 pnpm run lint:ff
 ```
 
-Compare the uncompressed files under `dist/firefox` to the submitted add-on ZIP. The private Node package uses SemVer 1.0.0. The Firefox manifest uses 1.0. The optional `pnpm run package:ff` command builds and validates an unsigned ZIP in `dist/packages`. These commands never submit the extension.
+Compare the uncompressed files under `dist/firefox` to the submitted add-on ZIP. The Node package and the Firefox manifest both use version 1.0.1. The optional `pnpm run package:ff` command builds and validates an unsigned ZIP in `dist/packages`. These commands never submit the extension.
 
 ## Source map
 

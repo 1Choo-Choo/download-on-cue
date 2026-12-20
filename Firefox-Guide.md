@@ -1,16 +1,20 @@
-# Download on Cue 1.0 for desktop Firefox
+# Download on Cue 1.0.1 for desktop Firefox
 
-This edition has a new Firefox identity and installs separately from 2.8.17. It requires desktop Firefox 140 or later and runs in normal browser windows.
+This edition requires desktop Firefox 140 or later and runs in normal windows. The signed 1.0 release and the 1.0.1 build for Firefox Add-ons share an identity.
 
-## Move your settings
+## Install or update
+
+Once Mozilla publishes the listing, search for **Download on Cue** on Firefox Add-ons. Check the project link against [the repository](https://github.com/1Choo-Choo/download-on-cue), choose **Add to Firefox** and review Firefox’s prompts. If 1.0 is already installed, keep it installed and use **Check for Updates** in the gear menu at `about:addons`. The older temporary 2.8.17 build has a separate identity.
+
+## Move settings from 2.8.17
 
 1. Let active transfers finish. In 2.8.17 open **Settings → Backup → Export settings** and keep the file private. Export before removing the temporary build or restarting Firefox.
 2. Disable the old extension once you have a backup. If it is temporary, remove that entry under **about:debugging → This Firefox**. Avoid running both versions on the same page.
-3. For normal installation, use the **Mozilla-signed XPI** when available. In **about:addons** open the gear menu, choose **Install Add-on From File…**, select the XPI and review Firefox’s prompts.
-4. In 1.0 choose **Settings → Backup → Import settings**, review your preferences, and choose **Apply changes**. Restore site access and enable Threads separately if you use it. Reload existing video tabs.
-5. Check that Firefox shows **1.0**. Future signed releases should retain the same permanent ID and use a higher version. This build has no automatic update service.
+3. Install the listed extension as described above once available. For a separately distributed signed XPI, use **Install Add-on From File…** in the gear menu in `about:addons`.
+4. In Download on Cue choose **Settings → Backup → Import settings**, review your preferences, and choose **Apply changes**. Restore site access and enable Threads separately if you use it. Reload existing video tabs.
+5. Check the installed version in `about:addons`. Firefox manages updates for the listed extension according to your update preferences.
 
-To try the unsigned build temporarily, open `about:debugging#/runtime/this-firefox` and select **Load Temporary Add-on**. Choose **Download-on-Cue-1.0-Firefox.zip** without extracting it. Firefox removes temporary installations on restart. Keep your exported backup.
+To try the unsigned build temporarily, open `about:debugging#/runtime/this-firefox` and select **Load Temporary Add-on**. Choose **Download-on-Cue-1.0.1-Firefox.zip** without extracting it. Firefox removes temporary installations on restart. Keep your exported backup.
 
 ## Access and privacy
 

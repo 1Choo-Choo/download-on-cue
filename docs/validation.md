@@ -1,4 +1,19 @@
-# Download on Cue 1.0 validation review
+# Download on Cue 1.0.1 validation review
+
+## Public submission
+
+The first listed submission uses the same Gecko ID as the signed 1.0 release. Of 34 files in the Firefox package, 32 matched the original 1.0 ZIP byte for byte. The only differences were the version in `manifest.json` and the version headings in `NOTICE.txt`. The code, permissions, dependencies, appearance and behavior are unchanged.
+
+All 229 automated tests, TypeScript and ESLint passed. The local Mozilla linter returned zero errors and the same two warnings documented below. A clean build of the source archive reproduced all 34 package files byte for byte. Controlled Firefox checks passed for the light and dark action buttons, the native menu after scrolling, the settings and download workflow, and a 1080p download with audio from a 240p player after closing the tab and panel.
+
+| File | SHA-256 |
+| --- | --- |
+| Download-on-Cue-1.0.1-Firefox.zip | b60cc057676112b33362a9ce583bff35425d0c481ae2524944f92cc70cc667c1 |
+| Download-on-Cue-1.0.1-Source.zip | 37da871c2bc65be6a1b54d2e46ed855b12fdf9e0a10bdc61b89340534ab296bb |
+
+## Earlier 1.0 release
+
+Mozilla approved the unlisted build. Firefox 162.0.1 on Windows accepted the signed XPI and retained it after restart. The following notes describe the original pre-signing checks.
 
 Reviewed on 20 December 2026 for desktop Firefox. The local checks below cover the release source and toolchain. A signed XPI and Mozilla's review outcome are separate evidence.
 
@@ -9,7 +24,7 @@ Reviewed on 20 December 2026 for desktop Firefox. The local checks below cover t
 | Identity | The Firefox manifest uses `1.0`. The private Node package uses `1.0.0`. The new Gecko ID separates this release from the temporary 2.8.x fork. | Finish active transfers, export preferences from the old copy, disable it and import the backup in the new copy. Keep the new ID stable for future updates. |
 | Compatibility | The declared minimum is desktop Firefox 140. This matches the minimum for built-in data consent. The menu, session storage, response filters and scripting APIs predate that release. Private browsing is disabled. | The minimum is based on API support. Repeat the main download and settings checks on Firefox 140 before claiming tested support for that version. |
 | Mozilla linter | `web-ext` 10.10.0 reported **0 errors, 2 warnings and 0 notices**. | One warning concerns Android support for data consent, available there from 142. This release targets desktop only. The other flags Preact's bundled HTML-assignment branch at `popup/index.js:225`. Application components do not pass `dangerouslySetInnerHTML`. Keep this check when updating Preact. |
-| Data handling | Required `browsingActivity` and `websiteContent` cover media addresses, player details and the requests used to identify and download media. The [privacy disclosure](release/privacy.md) explains local observations, site requests, cookies, settings and retention. | Use the disclosure with self-distribution. The general video command can request metadata before final confirmation. Firefox can include relevant destination cookies on direct downloads. |
+| Data handling | Required `browsingActivity` and `websiteContent` cover media addresses, player details and the requests used to identify and download media. The [privacy disclosure](release/privacy.md) explains local observations, site requests, cookies, settings and retention. | Include the disclosure with the submission. The general video command can request metadata before final confirmation. Firefox can include relevant destination cookies on direct downloads. |
 | Transport and scope | The general downloader checks remote media addresses for HTTPS at selection, metadata and transfer boundaries. HTTP pages may offer HTTPS video. Local loopback is available for test fixtures. Instagram has a dedicated HTTPS check. | Keep request restrictions in place for future providers. Firefox handles subsequent direct-download redirects. Host access can be withheld. Protected content, unavailable formats and server refusals remain limitations. |
 | Review package | The build bundles local TypeScript, Preact and media libraries. The original and library notices remain in `public/NOTICE.txt`. | Include readable source, build instructions, `pnpm-lock.yaml` and `pnpm-workspace.yaml` with the submission. Keep profiles, personal reports, tokens and signing secrets out. See [reviewer instructions](release/reviewer-notes.md). |
 

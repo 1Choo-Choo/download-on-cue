@@ -1,4 +1,4 @@
-# Download on Cue 1.0 privacy disclosure
+# Download on Cue 1.0.1 privacy disclosure
 
 Download on Cue helps you save media you are allowed to download. It processes media information in Firefox and contacts the relevant websites, player services and media servers. The extension has no developer-operated collection service, advertising, analytics or external conversion service. It runs in normal Firefox windows only.
 

@@ -1,14 +1,14 @@
-# Download on Cue 1.0 for Firefox
+# Download on Cue 1.0.1 for Firefox
 
 ## Scope
 
-This self-distributed Manifest V3 extension targets desktop Firefox 140 and later. It is an independent fork of [TheKonka’s Instagram Downloader](https://github.com/TheKonka/instagram-download-browser-extension/tree/8032a19deabde7c9eafd3c04eb5d0488cebc6467). The fork has its own add-on ID. The original license, credits and bundled library notices are in `LICENSE` and `public/NOTICE.txt`.
+Version 1.0.1 is the first listed submission of this Manifest V3 extension for desktop Firefox 140 and later. It retains the ID, behavior, permissions and dependencies of the signed unlisted 1.0 release. Only the version and notice headings changed in the package. It is an independent fork of [TheKonka’s Instagram Downloader](https://github.com/TheKonka/instagram-download-browser-extension/tree/8032a19deabde7c9eafd3c04eb5d0488cebc6467). The fork has its own add-on ID. The original license, credits and bundled library notices are in `LICENSE` and `public/NOTICE.txt`.
 
-Users can save supported media they have permission to download. The native Firefox menu opens a video queue in the sidebar or toolbar popup. Instagram and optionally Threads have their own in-page controls and ZIP features. This extension has no developer-operated backend, native helper, telemetry or advertising. It does not run in private browsing.
+Users can save supported media they have permission to download. The native Firefox menu opens a video queue in the sidebar or toolbar popup. Instagram has in-page controls and ZIP downloads. Threads support is optional. This extension has no developer-operated backend, native helper, telemetry or advertising. It does not run in private browsing.
 
 ## Reproduce the Firefox files
 
-Use Node.js 26.7.0 and pnpm 11.25.0 with access to the public npm registry. Extract the matching source archive into an empty directory. From the directory containing `package.json` and `pnpm-lock.yaml`, run these commands.
+The verified build environment is Windows with Node.js 26.7.0 and pnpm 11.25.0. Install Node.js from nodejs.org and run `npm install --global pnpm@11.25.0` if needed. Use the public npm registry. Extract the matching source archive into an empty directory. From the directory containing `package.json` and `pnpm-lock.yaml`, run these commands.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -17,7 +17,7 @@ pnpm run build:ff
 
 The output in `dist/firefox/` is the entire extension payload. Compare the files with the uncompressed submission. The extension ZIP has `manifest.json` at its root. A signed XPI additionally contains Mozilla’s signing files. Build timestamps and archive compression can affect whole-archive hashes.
 
-- The package uses `1.0.0` for package-manager compatibility. The build emits `1.0` as the Firefox version.
+- The package and Firefox manifest both use `1.0.1`.
 - `esbuild.config.mjs` bundles TypeScript, Preact and styles, substitutes the version in `src/manifest.firefox.json` and copies `public/`. It includes the privacy disclosure in the installed `NOTICE.txt` so that users can read it from the existing License and credits link. Bundled scripts include the code that parses and assembles media. No remote JavaScript is loaded for execution.
 - `pnpm exec web-ext lint --source-dir dist/firefox` performs an optional local manifest and code check. The AMO source archive omits development test media, local profiles, generated files and installed dependencies. Building requires neither a browser account nor signing credentials.
 
