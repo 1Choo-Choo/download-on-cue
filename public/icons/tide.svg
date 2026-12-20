@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32">
+  <style>
+    path { fill: #51369b }
+    @media (prefers-color-scheme: dark) { path { fill: #c4b4ff } }
+    @media (forced-colors: active) { path { fill: CanvasText } }
+  </style>
+  <path d="M6 1h4v4h3.5L8 11 2.5 5H6zM1 9c2.6 0 4.3 4 7 4s4.4-4 7-4v2.7c-2.2.3-3.7 3.7-7 3.7s-4.8-3.4-7-3.7Z"/>
+</svg>

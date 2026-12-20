@@ -1,0 +1,47 @@
+{
+  "name": "download-on-cue",
+  "version": "1.0.0",
+  "homepage": "https://github.com/1Choo-Choo/download-on-cue",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1Choo-Choo/download-on-cue.git"
+  },
+  "private": true,
+  "description": "Right-click a video to choose its quality and download it in Firefox. Save Instagram photos, videos and ZIP archives too.",
+  "type": "module",
+  "scripts": {
+    "build:chrome": "tsc --noEmit && node esbuild.config.mjs chrome",
+    "build:ff": "tsc --noEmit && node esbuild.config.mjs firefox",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "lint:ff": "web-ext lint --no-config-discovery --source-dir dist/firefox",
+    "package:ff": "pnpm run build:ff && pnpm run lint:ff && web-ext build --no-config-discovery --source-dir dist/firefox --artifacts-dir dist/packages --filename \"Download-on-Cue-{version}-Firefox.zip\" --overwrite-dest"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@zip.js/zip.js": "^2.8.26",
+    "dayjs": "^1.11.20",
+    "googlevideo": "5.2.0",
+    "mediabunny": "1.66.8",
+    "preact": "^10.29.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/firefox-webext-browser": "^143.0.0",
+    "chrome-types": "^0.1.429",
+    "esbuild": "^0.28.2",
+    "esbuild-sass-plugin": "^3.7.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.6.0",
+    "sass": "^1.100.0",
+    "sass-embedded": "^1.100.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "web-ext": "^10.10.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  }
+}

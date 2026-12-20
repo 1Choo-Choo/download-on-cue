@@ -1,0 +1,96 @@
+{
+  "manifest_version": 3,
+  "incognito": "not_allowed",
+  "name": "Download on Cue",
+  "homepage_url": "https://github.com/1Choo-Choo/download-on-cue",
+  "version": "__MSG_extVersion__",
+  "description": "Right-click a video to choose its quality and download it in Firefox. Save Instagram photos, videos and ZIP archives too.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "open_in_tab": true,
+    "page": "options/index.html"
+  },
+  "action": {
+    "default_icon": "icons/tide.svg",
+    "default_title": "Download on Cue",
+    "default_popup": "stream/index.html#popup"
+  },
+  "sidebar_action": {
+    "default_title": "Download on Cue",
+    "default_panel": "stream/index.html#sidebar",
+    "default_icon": "icons/tide.svg",
+    "open_at_install": false
+  },
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://www.threads.com/*"
+  ],
+  "permissions": [
+    "menus",
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "webRequestFilterResponse"
+  ],
+  "background": {
+    "scripts": [
+      "background/firefox.js"
+    ],
+    "type": "module"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{a13a10c5-602e-4672-82d0-56a779e5e012}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["browsingActivity", "websiteContent"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "js": ["content/web-events.js", "content/web-transfer.js"],
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": ["*://www.instagram.com/*", "*://www.threads.com/*"],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "js": ["content/feed-events.js"],
+      "matches": ["https://www.instagram.com/*"],
+      "run_at": "document_start"
+    },
+    {
+      "js": [
+        "content/loader.js"
+      ],
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://www.threads.com/*"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "*.js",
+        "content/*.js"
+      ],
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://www.threads.com/*"
+      ]
+    }
+  ]
+}

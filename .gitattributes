@@ -1,0 +1,9 @@
+# Preserve the exact source and static files used for the unsigned Firefox build.
+* -text
+*.png binary
+*.jpg binary
+*.webm binary
+*.mp4 binary
+*.m4s binary
+*.m4a binary
+*.mpegts binary

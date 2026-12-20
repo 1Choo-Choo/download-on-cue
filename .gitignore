@@ -1,0 +1,24 @@
+dist
+node_modules
+**/.DS_Store
+yarn-error.log
+.idea
+.vscode
+yarn.lock
+package-lock.json
+web-ext-artifacts/
+signed/
+.env
+.env.*
+*.xpi
+
+# Local review and signing artifacts
+*.zip
+*.key
+*.pem
+*.pfx
+*.log
+reports/
+docs/history/
+Website-*.json
+Website-*.html

@@ -1,0 +1,253 @@
+* { box-sizing: border-box }
+:root {
+    color-scheme: light dark;
+    --surface: light-dark(white, #242335);
+    --inset: light-dark(#f6f5fb, #191925);
+    --line: light-dark(#d5d1e3, #514e68);
+    --edge: light-dark(#858199, #8985a4);
+    --text: light-dark(#222036, #faf9ff);
+    --sub: light-dark(#57536b, #cfcae4);
+    --accent: light-dark(#51329f, #c4b4ff);
+    --ink: light-dark(white, #17142b);
+    --good: light-dark(#07735c, #80e3cb);
+    --warn: light-dark(#993912, #ffb390);
+    --tint: color-mix(in srgb, var(--accent) 9%, transparent);
+    --pad: 15px;
+    background: var(--surface);
+    color: var(--text);
+    font: 13px/1.42 "Segoe UI", system-ui, sans-serif;
+    scroll-padding-block: 96px 52px;
+    overflow-wrap: anywhere;
+}
+[hidden] { display: none !important }
+body, h1, h2, h3, p, button, input, select { margin: 0 }
+h1, h2, h3, b, strong, button, summary { font-weight: 650 }
+h1, h2 { font-size: 16px; line-height: 1.32 }
+h3 {
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin: 10px 0 3px;
+}
+h2 { margin-bottom: 6px }
+button, input, select, a { font: inherit; color: inherit; max-width: 100%; min-width: 0 }
+input, select, button, a, summary { border-radius: 4px }
+button, select, summary, .setting label, input[type="checkbox"] { cursor: pointer }
+button, a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 33px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 10px;
+    border: 1px solid var(--edge);
+    background: transparent;
+    overflow-wrap: anywhere;
+}
+button:hover:not(:disabled), a:hover, summary:hover { background-color: var(--tint) }
+button:disabled, input:disabled { cursor: wait; opacity: .65 }
+button.primary, #apply-settings {
+    color: var(--ink);
+    background: var(--accent);
+    border-color: transparent;
+}
+button.primary:hover:not(:disabled), #apply-settings:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 90%, var(--ink));
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+header { background: var(--inset) }
+.brand, footer, .setting label, .choice, .backup-actions, [role="tablist"] {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.brand { padding: 10px var(--pad); min-height: 47px }
+.brand img { flex: none }
+.brand h1 span { color: var(--sub); margin-left: 6px; font-size: 13px; font-weight: 500 }
+.saved { color: var(--good); font-size: 12px; font-weight: 600; margin-left: auto; text-align: right }
+.saved:empty { display: none }
+[role="tablist"] {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+    justify-content: space-around;
+    gap: 3px;
+    padding-inline: 7px;
+}
+[role="tab"] {
+    color: var(--sub);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    min-height: 39px;
+    padding: 7px 5px;
+}
+[role="tab"][aria-selected="true"] { color: var(--accent); border-color: var(--accent) }
+[role="tab"]:focus-visible { outline-offset: -3px }
+.compact { width: 426px; max-width: 100%; min-height: 230px; display: flex; flex-direction: column }
+.compact header { position: sticky; top: 0; z-index: 2 }
+.compact .settings { flex: 1 }
+.section { min-width: 0; padding: 14px var(--pad) }
+.loading { color: var(--sub); padding: var(--pad) }
+.hint, .samples { display: block; color: var(--sub); font-size: 12px; font-weight: 400; line-height: 1.45 }
+.hint { margin-top: 4px }
+.setting + .setting { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent) }
+.group + .setting { margin-top: 6px }
+.setting label { justify-content: space-between; min-height: 36px; padding-block: 8px; gap: 14px }
+.setting label:hover { color: var(--accent) }
+.setting .hint { margin-top: 2px }
+.setting input {
+    appearance: none;
+    width: 34px;
+    height: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--edge);
+    background: var(--inset);
+    padding: 2px;
+    flex: none;
+    &::before {
+        content: "";
+        display: block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--sub);
+    }
+    &:checked {
+        background: var(--accent);
+        border-color: var(--accent);
+        &::before { background: var(--ink); margin-left: auto }
+    }
+}
+.choice { flex-wrap: wrap; justify-content: space-between; margin-top: 11px; gap: 6px }
+.choice label, .group label { font-weight: 600 }
+input[type="text"], select {
+    min-height: 34px;
+    padding: 6px 9px;
+    color: var(--text);
+    background: var(--inset);
+    border: 1px solid var(--edge);
+}
+input[type="text"] { display: block; width: 100%; margin-top: 4px }
+input::placeholder { color: var(--sub); opacity: 1 }
+select { min-width: min(145px, 100%); padding-right: 6px }
+.group { margin: 10px 0 5px }
+[aria-invalid="true"] { border-color: var(--warn) !important }
+.field-error, .error { color: var(--warn); font-weight: 600; font-size: 13px }
+.field-error { margin-top: 4px }
+.error { padding: 8px var(--pad); background: var(--inset); border-bottom: 1px solid var(--line) }
+.field-error button, .error button { color: var(--accent); border: 0; text-decoration: underline; padding: 3px 5px }
+#permissions-request {
+    background: var(--tint);
+    padding: 11px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    button { margin-top: 8px }
+}
+.samples {
+    margin-top: 12px;
+    background: var(--inset);
+    padding: 10px 11px;
+    border-radius: 6px;
+    b { color: var(--text) }
+    div { margin-top: 5px }
+    samp { margin-left: 4px; color: var(--accent); font: 12px/1.45 Consolas, monospace }
+}
+#reset-formats { margin-top: 5px; padding-inline: 2px; color: var(--accent); border: 0; font-size: 12px }
+.download-options { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px }
+summary { color: var(--accent); padding-block: 8px; min-height: 34px }
+.shortcut + .hint { margin-top: 9px }
+.backup-actions { gap: 7px; flex-wrap: wrap; margin: 12px 0 9px }
+.backup-actions button { flex: 1 1 auto }
+#reset-settings { color: var(--warn) }
+.backup [role="status"]:not(:empty) { margin-top: 12px; font-weight: 600 }
+.backup-changes {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 0 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    background: var(--inset);
+    list-style: none;
+    li { padding-block: 8px; color: var(--sub) }
+    li + li { border-top: 1px solid var(--line) }
+    strong { display: block; margin-bottom: 2px; color: var(--text) }
+    bdi:last-child { color: var(--accent) }
+}
+footer {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    gap: 5px;
+    padding: 4px calc(var(--pad) - 5px);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: var(--accent);
+    button, a { border: 0; padding: 7px 5px }
+}
+.compact footer { position: sticky; bottom: 0; z-index: 1 }
+
+.full {
+    --pad: 20px;
+    width: min(100%, 960px);
+    margin: 0 auto;
+    padding: 16px;
+    font-size: 14px;
+    header, footer { background: transparent }
+    .brand { padding: 6px 0 18px; gap: 12px }
+    .brand img { width: 30px; height: 30px }
+    .brand h1 { font-size: 21px; letter-spacing: -.025em }
+    .brand h1 span { font-size: 17px; letter-spacing: normal }
+    #permissions-request {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 14px var(--pad);
+        margin: 0 0 16px;
+        gap: 10px;
+        button { margin-top: 0 }
+    }
+    .settings { display: grid; gap: 16px; align-items: start }
+    .section {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding-block: 18px;
+    }
+    h2 { font-size: 17px }
+    h3 { font-size: 15px }
+    .setting label { padding-block: 10px }
+    .hint, .samples { font-size: 13px }
+    footer { border: none; padding: 10px 0 }
+}
+:root:has(.full) { background: var(--inset); scroll-padding-block: 12px }
+@media (min-width: 770px) {
+    .full .settings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto 1fr;
+    }
+    .full #instagram-settings { grid-area: 1 / 2 / 4 / 3 }
+    .full #backup-settings { grid-area: 2 / 1 }
+}
+@media (max-width: 380px) {
+    :root, .full { --pad: 11px }
+    .full { padding: 8px }
+    .brand h1 span { margin-left: 2px }
+    [role="tablist"] { padding-inline: 4px; gap: 1px }
+    [role="tab"] { padding-inline: 3px }
+    .choice label { font-size: 13px }
+    .setting label { gap: 9px }
+    footer a, footer button { font-size: 12px }
+}
+@media (max-width: 285px), (max-height: 380px) {
+    .compact header, .compact footer { position: static }
+    :root { scroll-padding-block: 8px }
+}
+@media (forced-colors: active) {
+    .setting input { appearance: auto; padding: 0 }
+    .setting input::before { display: none }
+    [role="tab"][aria-selected="true"] { border-color: Highlight }
+    :focus-visible { outline-color: Highlight }
+}

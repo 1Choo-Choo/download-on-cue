@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download on Cue</title>
+<link rel="stylesheet" href="index.css">
+<script type="module" src="index.js"></script>
+</head>
+<body>
+<header>
+  <img src="../icons/tide.svg" width="23" height="23" alt="">
+  <h1>Download on Cue</h1>
+  <button id="side" title="Open sidebar" aria-label="Open sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M8 3v14"/></svg>
+  </button>
+</header>
+<main>
+<div id="empty">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="4"/><path d="M13 11l7 5-7 5z"/></svg>
+  <h2>No videos selected</h2>
+  <p>Right-click a video and choose <b>Download video</b>. Review the quality and size here before saving.</p>
+</div>
+<div id="cards"></div>
+<template id="template">
+<article>
+  <div class="summary">
+    <div class="tile">
+      <img class="thumbnail" alt="" decoding="async" draggable="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg>
+      <small></small>
+    </div>
+    <div class="info">
+      <h2 dir="auto"></h2>
+      <div class="meta"><span class="host"></span><span class="details"></span></div>
+    </div>
+    <button class="close" aria-label="Remove from list" title="Remove from list">×</button>
+  </div>
+  <progress aria-label="Transfer progress" max="1" hidden></progress>
+  <div class="activity">
+    <p role="status" aria-atomic="true"></p>
+    <button class="cancel" hidden>Cancel</button>
+  </div>
+  <div class="form" hidden>
+    <label>File name<input maxlength="180" autocomplete="off" dir="auto"></label>
+    <label>Quality and size<select aria-label="Quality and size"></select></label>
+    <p class="quality-note" aria-hidden="true"></p>
+    <p class="estimate" hidden>Estimated size. The saved file may differ.</p>
+    <div class="line">
+      <label class="prompt"><input type="checkbox"> Ask where to save</label>
+      <button class="primary">Download</button>
+    </div>
+  </div>
+  <div class="rec" hidden>
+    <p>Save the player picture and sound as WebM in real time. Keep the video tab open and avoid seeking.</p>
+    <button class="record">Record playback from the beginning</button>
+  </div>
+</article>
+</template>
+</main>
+<footer><button id="folder">Open downloads folder</button><a id="settings" href="../popup/index.html">Settings</a></footer>
+</body></html>
