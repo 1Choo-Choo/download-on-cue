@@ -1,10 +1,10 @@
-# Download on Cue 1.0.1 for desktop Firefox
+# Download on Cue 1.1 for desktop Firefox
 
-This edition requires desktop Firefox 140 or later and runs in normal windows. The signed 1.0 release and the 1.0.1 build for Firefox Add-ons share an identity.
+This edition requires desktop Firefox 142 or later and runs in normal windows. The signed 1.0 release and listed submissions share the same add-on ID.
 
 ## Install or update
 
-Once Mozilla publishes the listing, search for **Download on Cue** on Firefox Add-ons. Check the project link against [the repository](https://github.com/1Choo-Choo/download-on-cue), choose **Add to Firefox** and review Firefox’s prompts. If 1.0 is already installed, keep it installed and use **Check for Updates** in the gear menu at `about:addons`. The older temporary 2.8.17 build has a separate identity.
+The [Download on Cue listing](https://addons.mozilla.org/firefox/addon/download-on-cue/) provides the version Mozilla has approved for public distribution. Check the project link against [the repository](https://github.com/1Choo-Choo/download-on-cue), choose **Add to Firefox** and review Firefox’s prompts. If 1.0 or 1.0.1 is already installed, keep it installed and use **Check for Updates** in the gear menu at `about:addons`. The older temporary 2.8.17 build has a separate identity.
 
 ## Move settings from 2.8.17
 
@@ -14,7 +14,7 @@ Once Mozilla publishes the listing, search for **Download on Cue** on Firefox Ad
 4. In Download on Cue choose **Settings → Backup → Import settings**, review your preferences, and choose **Apply changes**. Restore site access and enable Threads separately if you use it. Reload existing video tabs.
 5. Check the installed version in `about:addons`. Firefox manages updates for the listed extension according to your update preferences.
 
-To try the unsigned build temporarily, open `about:debugging#/runtime/this-firefox` and select **Load Temporary Add-on**. Choose **Download-on-Cue-1.0.1-Firefox.zip** without extracting it. Firefox removes temporary installations on restart. Keep your exported backup.
+To try the unsigned build temporarily, open `about:debugging#/runtime/this-firefox` and select **Load Temporary Add-on**. Choose **Download-on-Cue-1.1-Firefox.zip** without extracting it. Firefox removes temporary installations on restart. Keep your exported backup.
 
 ## Access and privacy
 
@@ -28,6 +28,8 @@ The general downloader requires HTTPS for remote media. HTTP pages can still lin
 2. Review **Quality and size**. The starting choice follows your preferred quality. You can choose another resolution without changing the player. You can edit the filename and select **Ask where to save**. Even a single quality waits for confirmation.
 3. Click **Download**. You can close the popup, sidebar and source tab after a file or playlist download starts. Keep Firefox running. The toolbar badge counts active transfers. Reopen the popup to review progress or press **Ctrl+J** for Firefox Downloads.
 4. Use × to remove an item or **Cancel** to stop a transfer. The queue does not resume after a browser restart. Use **Settings** to change defaults for new selections.
+
+For players with controls over the picture, start the episode and right-click its center. On supported canvas players the extension uses the underlying video or a matching playlist. After switching episodes, wait for the new picture to start. When several players compete for a stream, open the episode on its own page. Protected or live streams, and players that expose no usable address, can prevent a download.
 
 **Alt + right-click** lets a player show its own menu. Firefox also offers **Download video from tab** when you right-click a browser tab. Use that option on a page with one visible video. For a feed or an embedded player, right-click the specific video instead.
 

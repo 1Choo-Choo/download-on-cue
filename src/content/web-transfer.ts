@@ -1,4 +1,5 @@
 import { manifestRoute,webUrl } from '../shared/web-video';
+import { layeredPlayers, listedResource, picturePlaylist } from './web-video/layered';
 import { groupedFormats } from './web-video/player-formats';
 import { regional, articleClip } from './web-video/providers/regional';
 import { regionalHost,domain,mainlandId,type PlayerData } from '../shared/player-data';
@@ -40,26 +41,26 @@ import { pornhubCatalog } from './web-video/providers/pornhub';
             manifests.set(m.url,{ kind:m.kind,when:Date.now(),page:m.page });
             if(manifests.size>24)manifests.delete(manifests.keys().next().value!);
         });
-        // Large news and sports pages can evict the playlist from
-        // performance entries. Keep only recent manifest URLs for this
-        // document, with the same page and count limits as the listener.
-        if(/(^|\.)(?:espn|nationalgeographic)\.com$/.test(location.hostname)) {
+        // Long episodes can evict the master playlist from Resource Timing.
+        // Firefox can also withhold cross-origin webRequest observations.
+        const watch=/(^|\.)(?:espn\.com|nationalgeographic\.com|anime\.nexus)$/.test(location.hostname);
+        if(typeof PerformanceObserver!=='undefined') {
             const observer=new PerformanceObserver(list=>{
                 for(const { name } of list.getEntries()){
-                    if(name.length>16384 || !/\.(?:mpd|m3u8)(?:[?#]|$)/i.test(name))continue;
-                    const u=webUrl(name);
-                    if(!u || u.protocol!=='https:' || u.port)continue;
-                    const kind=/\.mpd$/i.test(u.pathname)?'dash':'hls';
-                    manifests.delete(u.href);
-                    manifests.set(u.href,{ kind,when:Date.now(),page:location.href.split('#')[0] });
+                    if(name.length>16384 || !/\.(?:mpd|m3u8)(?:[?#]|$)|\/(?:hls|dash)\//i.test(name))continue;
+                    const entry=listedResource(name);
+                    if(!entry || (!watch && !document.querySelector(layeredPlayers)))continue;
+                    manifests.delete(entry.url);
+                    manifests.set(entry.url,{ kind:entry.kind,when:Date.now(),page:location.href.split('#')[0] });
                     if(manifests.size>24)manifests.delete(manifests.keys().next().value!);
                 }
             });
             observer.observe({ type:'resource',buffered:true });
         }
+        const currentLists=()=>[...manifests].filter(([,m])=>m.page===location.href.split('#')[0] &&
+            Date.now()-m.when<3600000).reverse().map(([url,m])=>({ url,kind:m.kind }));
         const framePlaylists=()=>{
-            const entries=[...manifests].filter(([,m])=>m.page===location.href.split('#')[0] &&
-                Date.now()-m.when<3600000).reverse().map(([url,m])=>({ url,kind:m.kind }));
+            const entries=currentLists();
             if(document.querySelectorAll('video').length===1) {
                 for(const r of performance.getEntriesByType('resource').slice(-128).reverse()) {
                     if(entries.length>=24)break;
@@ -71,7 +72,8 @@ import { pornhubCatalog } from './web-video/providers/pornhub';
             return entries;
         };
         window.addEventListener('pagehide',()=>manifests.clear());
-        Object.assign(globalThis,{ framePlaylists,groupedFormats });
+        Object.assign(globalThis,{ framePlaylists,groupedFormats,layeredPlayers,
+            surfacePlaylist:(box:Element)=>picturePlaylist(box,currentLists()) });
     }
     if(location.protocol==='https:' && regionalHost(location.hostname)){
         const tracks=new Map<string,PlayerData & {when:number}>();

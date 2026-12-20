@@ -4,6 +4,46 @@
     let affected = /Firefox\/16[23]\./.test(navigator.userAgent);
     browser.runtime.getBrowserInfo?.().then(info => { affected = /^16[23]\./.test(info.version); }).catch(() => {});
 
+    // A processed picture may be painted on a canvas. Both it and its
+    // backing video can have pointer-events:none. Only bind a gesture to a
+    // single matching picture inside the clicked player's own controls.
+    const excluded='input,textarea,select,[contenteditable=true],[role=textbox],.ad-showing,.ad-interrupting,[data-advertisement]';
+    type List={url:string;kind:'hls'|'dash'};
+    type Surface={ page:string; box:Element; canvas:HTMLCanvasElement; target:EventTarget|null;
+        inner:EventTarget; list:List; id?:number };
+    let surface:Surface|undefined;
+    const surfaceList=(box:Element)=>(globalThis as {surfacePlaylist?:(box:Element)=>List|undefined}).surfacePlaylist?.(box);
+    function processed(event:MouseEvent) {
+        const target=event.composedPath()[0];
+        if(!(target instanceof Element) || target.closest(excluded))return;
+        const boxes=(globalThis as {layeredPlayers?:string}).layeredPlayers;
+        const box=boxes && target.closest(boxes);
+        if(!box)return;
+        const pictures=[...box.querySelectorAll('canvas')].filter(canvas=>{
+            const r=canvas.getBoundingClientRect();
+            return r.width>=100 && r.height>=60 && event.clientX>=r.left && event.clientX<r.right &&
+                event.clientY>=r.top && event.clientY<r.bottom &&
+                canvas.checkVisibility({ checkOpacity:true,checkVisibilityCSS:true });
+        });
+        if(pictures.length!==1)return;
+        const videos=[...box.querySelectorAll('video')].filter(v=>v.currentSrc || v.src || v.srcObject);
+        if(videos.length===1)return videos[0];
+        if(videos.length || box.querySelector('video'))return;
+        const list=surfaceList(box);
+        if(list)surface={ box,canvas:pictures[0],page:location.href,target:event.target,inner:target,list };
+    }
+    function resolveSurface(target:Element|null,id:number) {
+        const s=surface;
+        if(!s || s.page!==location.href || !s.canvas.isConnected || !s.box.contains(s.canvas) ||
+            s.box.querySelector('video') || s.box.closest(excluded) ||
+            (s.id!==undefined && s.id!==id) || (target!==s.target && target!==s.inner &&
+                target!==s.canvas && !(target===null && s.id===id)))return;
+        const current=surfaceList(s.box);
+        if(!current || current.url!==s.list.url || current.kind!==s.list.kind)return;
+        s.id=id;
+        return s.list;
+    }
+
     function playerAt(event: MouseEvent) {
         const target = event.composedPath()[0];
         if (target instanceof HTMLVideoElement) return target;
@@ -119,7 +159,7 @@
     let article:{ page:string;version:string;target:Element;menuId?:number }|undefined;
     let hit: Hit | undefined;
     let timer = 0;
-    const reset = () => { clearTimeout(timer); hit = undefined; tileHit=undefined; article=undefined; };
+    const reset = () => { clearTimeout(timer); hit = undefined; tileHit=undefined; article=undefined; surface=undefined; };
     window.addEventListener('pagehide', reset);
     window.addEventListener('contextmenu', event => {
         if (!event.isTrusted) return;
@@ -132,7 +172,12 @@
             if(tileHit.video) prepare(tileHit.video);
             return;
         }
-        const video = playerAt(event);
+        const video = playerAt(event) || processed(event);
+        if(surface) {
+            event.stopImmediatePropagation();
+            timer=window.setTimeout(reset,60000);
+            return;
+        }
         if (!video && event.target instanceof Element && /(^|\.)(?:bbc\.com|bbc\.co\.uk)$/.test(location.hostname)) {
             const bridge=globalThis as { articleClip?:(target:Element)=>string|undefined };
             const id=bridge.articleClip?.(event.target);
@@ -190,12 +235,13 @@
         article.menuId=id;
         return article.version;
     }
-    Object.assign(globalThis, { resolveWebVideo: resolve, resolveRedTile:resolveTile,resolveArticle });
+    Object.assign(globalThis, { resolveWebVideo: resolve, resolveRedTile:resolveTile,resolveArticle,resolveSurface });
     browser.runtime.onMessage.addListener((message, sender) => {
         if (message?.type !== 'web-player-probe' || sender.id !== browser.runtime.id ||
             !Number.isInteger(message.targetId)) return;
         let target:Element|null=null;
         try { target=browser.menus.getTargetElement(message.targetId) || null; } catch { /* Detached preview. */ }
+        if (resolveSurface(target,message.targetId))return Promise.resolve(true);
         if (resolveArticle(target,message.targetId))return Promise.resolve(true);
         if (resolveTile(target,message.targetId)) return Promise.resolve(true);
         const candidate=resolve(target,message.targetId);

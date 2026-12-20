@@ -1,5 +1,6 @@
 import { argv } from 'node:process';
-import { cp, readFile, writeFile, rm } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { cp, readFile, realpath, writeFile, rm } from 'node:fs/promises';
 
 import pkg from './package.json' with { type: 'json' };
 import * as esbuild from 'esbuild';
@@ -10,6 +11,32 @@ import { sassPlugin } from 'esbuild-sass-plugin';
 const version = pkg.version.replace(/^(\d+\.\d+)\.0$/, '$1');
 const platform = argv[2];
 if (!['chrome', 'firefox'].includes(platform)) throw new Error('Expected firefox or chrome');
+
+// Use the published, readable sources for core, hooks and compat together.
+// Compiled distributions rename private properties across these modules.
+// The settings page only needs text and DOM children. Reject raw HTML at
+// the renderer and fail the build if the upstream implementation changes.
+const domOnly = {
+   name: 'preact-dom-only',
+   setup(build) {
+      build.onResolve({ filter: /^(react|preact(\/(compat|hooks|jsx-runtime))?)$/ }, async ({ path }) => ({
+         path: await realpath(resolve('node_modules', path === 'react' ? 'preact/compat' : path, 'src/index.js'))
+      }));
+      build.onLoad({ filter: /[\\/]preact[\\/]src[\\/]diff[\\/]index\.js$/ }, async ({ path }) => {
+         const source = (await readFile(path, 'utf8')).replaceAll('\r\n', '\n');
+         const start = source.indexOf('if (newHtml) {');
+         const children = source.indexOf('diffChildren(', start);
+         if (start < 0 || children < 0 || !source.slice(start, children).includes('dom.innerHTML = newHtml.__html;')) {
+            throw new Error('Review the updated Preact renderer before packaging.');
+         }
+         const contents = source.slice(0, start) +
+            'if (newHtml != null || oldHtml != null) throw new Error("Raw HTML is disabled in settings.");\n{\n' +
+            source.slice(children);
+         if (/\.innerHTML\b/.test(contents)) throw new Error('Unexpected raw HTML in the Preact renderer.');
+         return { contents, loader: 'js' };
+      });
+   }
+};
 
 await rm(`dist/${platform}`, { recursive: true, force: true });
 
@@ -29,12 +56,12 @@ const ctx = await esbuild.context({
    format: 'esm',
    splitting: true,
    alias: {
-      'react': 'preact/compat',
       'react-dom/test-utils': 'preact/test-utils',
       'react-dom': 'preact/compat',
       'react/jsx-runtime': 'preact/jsx-runtime',
    },
    plugins: [
+      domOnly,
       sassPlugin({
          embedded: true
       }),

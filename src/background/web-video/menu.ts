@@ -32,8 +32,11 @@ export function webCommand(info: browser.menus._OnShownInfo, tab?: browser.tabs.
 // Page, image or link contexts may be transparent player overlays.
 // Require a matching trusted event in the exact frame before showing the item.
 export async function webOverlay(info: browser.menus._OnShownInfo & { frameId?: number }, tab?: browser.tabs.Tab) {
+    // Firefox can withhold both URLs until the user activates the item.
+    // The isolated script must still confirm the exact trusted target.
+    const page = info.frameUrl || info.pageUrl;
     if (tab?.id == null || tab.incognito || info.targetElementId == null ||
-        !webUrl(info.frameUrl || info.pageUrl) || [tab.url, info.pageUrl, info.frameUrl].some(reserved)) return false;
+        (page && !webUrl(page)) || [tab.url, info.pageUrl, info.frameUrl].some(reserved)) return false;
     try {
         return true === await browser.tabs.sendMessage(tab.id,
             { type: 'web-player-probe', targetId: info.targetElementId }, { frameId: info.frameId ?? 0 });
@@ -223,7 +226,7 @@ export async function downloadWebVideo(info: browser.menus.OnClickData, tab?: br
             'Open the embedded video in its own tab, start playback and try again.' :
             'No downloadable file or playlist was found. Start playback on the video’s own page and try again.');
         const parentLists:string[]=[];
-        if (!redgifs && !playlistOrigin) {
+        if (!redgifs && !playlistOrigin && !(result?.scoped && result.requireVod)) {
             // Observed MIME types also identify playlists without a suffix.
             const candidates=new Set(result?.parents || []);
             for(const n of network) if(n.kind==='hls' || n.kind==='dash') {

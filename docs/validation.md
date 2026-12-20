@@ -1,6 +1,43 @@
-# Download on Cue 1.0.1 validation review
+# Download on Cue 1.1 validation review
 
-## Public submission
+Checked on 20 December 2026 with desktop Firefox 162.0.1 on Windows. The permanent ID, data declarations, host permissions and optional Threads access match 1.0.1. The minimum Firefox version is now 142. The Instagram-specific source and settings schema are unchanged.
+
+## Changes and scope
+
+- The settings build uses Preact’s published sources. The build plugin in `esbuild.config.mjs` removes the unused HTML assignment and rejects raw HTML properties. No linter exclusions were added.
+- The native menu checks the clicked player when a control layer covers the video. A player with only a rendered canvas needs one matching HLS or DASH playlist. Addresses are matched within the current frame and page. The command checks for a finished stream and rejects encrypted playlists.
+- The regression layout models a Video.js player with a separate picture and controls. The previous ZIP missed the command on this fixture. The 1.1 ZIP passed the same test. The fixture uses generated clips and a local HTTPS server. A full live episode download from Anime Nexus remains unverified. Player changes, access restrictions and missing or expiring media addresses can affect real sites.
+
+## Validation results
+
+| Check | Result |
+| --- | --- |
+| Automated tests | 236 passed with no failures or skips |
+| TypeScript and ESLint | Passed |
+| Mozilla web-ext | 0 errors, 0 warnings, 0 notices, including a separate check with warnings treated as errors |
+| Dependency audit | Full and production audits reported no known vulnerabilities at the time of testing |
+| Reproduction | A clean offline installation from the reviewer source with the frozen lockfile reproduced all 34 packaged files byte for byte |
+
+## Firefox checks
+
+The [test instructions](maintenance.md) use disposable profiles. No credentials, visit history, private pages or third-party videos are required.
+
+- Native menus on processed video, canvas and overlaid MP4 players. Checked HLS with transport streams and fragmented MP4 at both qualities, DASH, audio tracks and duration. Checked that a page change or competing players invalidate an ambiguous selection, encrypted content never requests a key, and opening a card saves no file.
+- The queue and settings retained folder and quality choices. Light and dark buttons, scrolled and recycled feed items, and Instagram controls passed.
+- The 18 original site fixtures and 12 retest fixtures all saved the selected video with audio. A further 18 file and playlist selections produced the requested resolutions with sound. Controlled YouTube and HLS transfers completed with the source tab and panel closed.
+- A separate long-running transfer continued with its source tab and sidebar closed.
+- The full Instagram regression suite and general video menu suite passed. The checks include carousel items, ZIP integrity, captions, shortcuts, settings reset, iframe playback and refusals for protected HLS and DASH streams.
+
+## Release archive hashes
+
+| File | SHA-256 |
+| --- | --- |
+| Download-on-Cue-1.1-Firefox.zip | `530b35cf45b4c96745afa73b8d7cb9d78889ae3c744bbe8543c304c861531858` |
+| Download-on-Cue-1.1-Source.zip | `0f222fb4829325c9d2acfeb89da4235c992e2226b7e5ab20b2766e22eb7fa3c5` |
+
+The ZIP is the unsigned upload. Mozilla determines approval and publication separately. See the [release instructions](release/signing.md).
+
+## Earlier 1.0.1 submission
 
 The first listed submission uses the same Gecko ID as the signed 1.0 release. Of 34 files in the Firefox package, 32 matched the original 1.0 ZIP byte for byte. The only differences were the version in `manifest.json` and the version headings in `NOTICE.txt`. The code, permissions, dependencies, appearance and behavior are unchanged.
 

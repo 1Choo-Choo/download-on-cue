@@ -15,7 +15,7 @@ test('release identity, desktop consent and privacy do not depend on developer c
     const {gecko,gecko_android}=m.browser_specific_settings;
     assert.equal(m.name,'Download on Cue');
     assert.equal(gecko.id,'{a13a10c5-602e-4672-82d0-56a779e5e012}');
-    assert.equal(gecko.strict_min_version,'140.0');
+    assert.equal(gecko.strict_min_version,'142.0');
     assert.equal(gecko_android,undefined);
     assert.deepEqual(gecko.data_collection_permissions.required,['browsingActivity','websiteContent']);
     assert.equal(m.incognito,'not_allowed');

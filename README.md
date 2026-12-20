@@ -1,4 +1,4 @@
-# Download on Cue 1.0.1
+# Download on Cue 1.1
 
 [Project on GitHub](https://github.com/1Choo-Choo/download-on-cue) · [Privacy](docs/release/privacy.md) · [License](LICENSE)
 
@@ -6,7 +6,7 @@ Download on Cue is a desktop Firefox extension. Right-click a video you have per
 
 ## Firefox distribution
 
-Version 1.0.1 is the first build prepared for listing on Firefox Add-ons. The signed, self-distributed 1.0 version and this build share the same Firefox add-on ID and permissions. Report problems on [GitHub Issues](https://github.com/1Choo-Choo/download-on-cue/issues). Remove private links, account details and tokens before posting.
+Version 1.1 requires desktop Firefox 142 or later. It retains the add-on ID and permissions used by 1.0 and 1.0.1. The [Firefox Add-ons listing](https://addons.mozilla.org/firefox/addon/download-on-cue/) offers the latest version approved by Mozilla. Report problems on [GitHub Issues](https://github.com/1Choo-Choo/download-on-cue/issues). Remove private links, account details and tokens before posting.
 
 ## Try the extension
 
@@ -14,6 +14,7 @@ Build the unsigned ZIP with `pnpm run package:ff` after the dependency installat
 
 - On Instagram, use the down arrow to save one item and the zipper to download the post as a ZIP where available.
 - On other sites, choose **Download video** from the right-click menu. Review the quality and size in the toolbar or sidebar before you confirm. Available qualities depend on the player and the streams it provides.
+- For a player that draws video on a canvas, start playback and right-click the picture. The extension can use an associated video element or a matching, unencrypted on-demand playlist. It skips ambiguous canvas selections and does not decrypt protected streams.
 - Use **Settings** to manage optional site access. Recording requires the original tab to stay open.
 
 ## Mozilla review
@@ -33,7 +34,7 @@ pnpm run build:ff
 pnpm run lint:ff
 ```
 
-Compare the uncompressed files under `dist/firefox` to the submitted add-on ZIP. The Node package and the Firefox manifest both use version 1.0.1. The optional `pnpm run package:ff` command builds and validates an unsigned ZIP in `dist/packages`. These commands never submit the extension.
+Compare the uncompressed files under `dist/firefox` to the submitted add-on ZIP. The Node package uses version 1.1.0 and the Firefox manifest uses 1.1. The build uses Preact’s published source and disables its raw HTML rendering branch for the settings UI. The optional `pnpm run package:ff` command builds and validates an unsigned ZIP in `dist/packages`. These commands never submit the extension.
 
 ## Source map
 
@@ -44,4 +45,4 @@ Compare the uncompressed files under `dist/firefox` to the submitted add-on ZIP.
 - `public/` contains the static resources, license notices and HTML. The build adds the privacy disclosure to the installed credits file.
 - The Mozilla source package contains the build inputs. The repository and developer archive also include automated tests, local test media and maintenance notes. Run `pnpm test` and `pnpm run lint` in a full checkout.
 
-This is an independent fork of [TheKonka’s Instagram Downloader](https://github.com/TheKonka/instagram-download-browser-extension/tree/8032a19deabde7c9eafd3c04eb5d0488cebc6467). The Firefox release has its own UUID. Keep it stable for subsequent 1.0.x and later releases.
+This is an independent fork of [TheKonka’s Instagram Downloader](https://github.com/TheKonka/instagram-download-browser-extension/tree/8032a19deabde7c9eafd3c04eb5d0488cebc6467). The Firefox release has its own UUID. Keep it stable for subsequent releases.

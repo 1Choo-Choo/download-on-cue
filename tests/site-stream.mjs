@@ -11,7 +11,8 @@ import {execFileSync} from 'node:child_process';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {Input,BufferSource,MP4} from 'mediabunny';
 
-const feedback=process.argv.includes('--retests') ? await import('./retests-firefox.mjs') : process.argv.includes('--feedback') ? await import('./feedback-firefox.mjs'):null;
+const feedback=process.argv.includes('--layered') ? await import('./layered-firefox.mjs') :
+    process.argv.includes('--retests') ? await import('./retests-firefox.mjs') : process.argv.includes('--feedback') ? await import('./feedback-firefox.mjs'):null;
 const expanded=process.argv.includes('--expanded');
 const social=process.argv.includes('--social');
 const shared=process.argv.includes('--shared');

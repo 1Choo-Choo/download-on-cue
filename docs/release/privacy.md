@@ -1,10 +1,10 @@
-# Download on Cue 1.0.1 privacy disclosure
+# Download on Cue 1.1 privacy disclosure
 
 Download on Cue helps you save media you are allowed to download. It processes media information in Firefox and contacts the relevant websites, player services and media servers. The extension has no developer-operated collection service, advertising, analytics or external conversion service. It runs in normal Firefox windows only.
 
 ## Why Firefox asks for access
 
-The extension requests access to web pages because the player, embedded frames and media servers can belong to different sites. In permitted frames it looks for video players, identifies the media beneath a right-click and observes media addresses, response types and sizes. It does this while pages load, before you choose a download. A page visit alone does not add a video to the queue.
+The extension requests access to web pages because the player, embedded frames and media servers can belong to different sites. In permitted frames it looks for video players, identifies the media beneath a right-click and observes media addresses, response types and sizes. It does this while pages load, before you choose a download. For layered players it can match a canvas to its underlying video or to a recent playlist in the same frame. This matching uses the page layout and media addresses. It does not read pixels from the site’s canvas. A page visit alone does not add a video to the queue.
 
 On supported services it also reads limited copies of selected playback or post responses. These can contain account names, post identifiers, captions, timestamps, media addresses, image information and available formats. This lets the extension match the clicked post or player. Threads support has a separate switch and site permission.
 

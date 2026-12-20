@@ -17,6 +17,7 @@ pnpm run package:ff
 node tests/firefox.mjs dist/firefox --icons
 node tests/firefox.mjs dist/firefox --menu --scroll
 node tests/firefox.mjs dist/firefox --menu --web --settings-flow
+node tests/firefox.mjs dist/firefox --menu --web --site-stream --layered
 node tests/firefox.mjs dist/firefox --menu --web --site-stream --ph-ladder
 node tests/firefox.mjs dist/firefox --menu --web --site-stream --feedback
 node tests/firefox.mjs dist/firefox --menu --web --site-stream --retests

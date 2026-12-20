@@ -47,6 +47,12 @@ export async function inspectPlayer(id: number | null, expected: string, documen
     } else {
         let target:Element|null=null;
         try { target=browser.menus.getTargetElement(id) || null; } catch { /* The tile can outlive its player. */ }
+        // A canvas has no currentSrc. Use only the single manifest bound
+        // to this trusted menu event, never arbitrary media on the page.
+        const surface=(globalThis as {resolveSurface?:(el:Element|null,id:number)=>
+            {url:string;kind:'hls'|'dash'}|undefined}).resolveSurface?.(target,id);
+        if(surface)return { scoped:true,requireVod:true,playerSrc:surface.url,
+            sources:[surface.url],manifests:[surface] };
         if (location.protocol==='https:' && /(^|\.)redgifs\.com$/.test(location.hostname)) {
             const helpers=globalThis as {
                 resolveRedTile?:(target:Element|null,id:number)=>{clip:string;duration?:number;protectedMedia:boolean}|undefined;
@@ -171,12 +177,31 @@ export async function inspectPlayer(id: number | null, expected: string, documen
         siteSources?:(video:HTMLVideoElement)=>Promise<SiteCatalog>;
         publishedMedia?:(video:HTMLVideoElement,observed:string[])=>Promise<DeclaredSource[]>;
         framePlaylists?:()=>NonNullable<PlayerSnapshot['manifests']>;
+        surfacePlaylist?:(box:Element)=>NonNullable<PlayerSnapshot['manifests']>[number]|undefined;
+        layeredPlayers?:string;
         groupedFormats?:(video:HTMLVideoElement,observed:string[])=>DeclaredSource[];
         regional?:(video:HTMLVideoElement)=>PlayerData;
         videoPlaylists?: () => string[];
         clipPlaylists?: () => string[];
         observedMedia?: () => { url:string; kind:string }[];
     };
+    // A processed episode can retain the last episode in Resource Timing.
+    // Use only this document route's playlist, even for a hidden MediaSource.
+    const box=helpers.layeredPlayers && player.closest(helpers.layeredPlayers);
+    const processed=box && src.startsWith('blob:') && (box.querySelector('.video-processing-container canvas') ||
+        /(^|\.)anime\.nexus$/.test(location.hostname));
+    if(processed && box) {
+        if(player.closest('[data-drm],[data-encrypted],.ad-showing,.ad-interrupting,[data-advertisement]')) {
+            return { error:'Wait for an unprotected video to start.' };
+        }
+        const list=helpers.surfacePlaylist?.(box);
+        if(list) {
+            const key=helpers.preparePlayback?.(player);
+            return { ...selection,scoped:true,requireVod:true,manifests:[list],sources:[list.url],
+                playback:key?{ key,duration:player.duration }:undefined };
+        }
+        if(player.duration===Infinity)return { error:'No finished video playlist matched this player.' };
+    }
     if(helpers.publishedMedia) {
         const ph=/(^|\.)pornhub\.(?:com|org)$/.test(location.hostname);
         const owner=ph ? player.closest('[data-video-id],[data-video-vkey],a[href]') : null;
@@ -285,7 +310,7 @@ export async function inspectPlayer(id: number | null, expected: string, documen
         }
     }
     const manifests=helpers.framePlaylists?.() || [];
-    const parents=()=>[...new Set([...manifests.map(m=>m.url),...performance.getEntriesByType('resource').map(e=>e.name)
+    const parents=()=>processed?[]:[...new Set([...manifests.map(m=>m.url),...performance.getEntriesByType('resource').map(e=>e.name)
         .filter(s=>s.length<=16384 && /^https?:/.test(s) && /\.(?:m3u8|mpd)(?:[?#]|$)/i.test(s)).slice(-24).reverse()])].slice(0,32);
     if(helpers.groupedFormats && !catalogSite && !redgifs) {
         const formats=helpers.groupedFormats(player,parents());
@@ -477,6 +502,11 @@ export async function inspectPlayer(id: number | null, expected: string, documen
     if (!src || !src.startsWith('blob:')) return { error: 'Start the video before downloading.' };
     const key = helpers.preparePlayback?.(player);
     const playback = key ? { key, duration: player.duration } : undefined;
+    if(processed && !alternatives.length) {
+        // No unambiguous list for this episode. Do not fall through to a
+        // different episode in the tab's resource history.
+        return { ...selection,scoped:true,playback,sources:[] };
+    }
     if (alternatives.length && !redgifs && !/(^|\.)youtube(?:-nocookie)?\.com$/.test(location.hostname)) {
         return { ...selection,playback,alternatives,manifests,parents:parents(),sources:alternatives.map(a=>a.url) };
     }
